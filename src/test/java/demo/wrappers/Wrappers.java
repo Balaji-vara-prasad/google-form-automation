@@ -3,6 +3,7 @@ package demo.wrappers;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
@@ -16,4 +17,54 @@ public class Wrappers {
     /*
      * Write your selenium wrappers here
      */
+    ChromeDriver driver;
+    WebDriverWait wait;
+
+    public Wrappers(ChromeDriver driver){
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    public void openURL(String URL){
+        driver.get(URL);
+    }
+
+    public void clickElement(WebElement element){
+        try {
+            element.click();
+        } catch (Exception e) {
+            // TODO: handle exception
+            System.out.println("Unable to click element" + e.getMessage());
+        }
+
+    }
+
+    public void enterText(WebElement element, String text){
+        try {
+            element.clear();
+            element.sendKeys(text);
+        } catch (Exception e) {
+            // TODO: handle exception
+            System.out.println("Unable to enter text" + e.getMessage());
+        }
+    }
+
+    
+    public Boolean waitForElementInvisibility(WebElement name){
+        return wait.until(ExpectedConditions.invisibilityOf(name));
+    }
+
+    
+    public Boolean waitForURL(String name){
+        return wait.until(ExpectedConditions.urlToBe(name));
+    }
+
+    public WebElement waitForElementToBeClickable(By name){
+        return wait.until(ExpectedConditions.elementToBeClickable(name));
+    }
+
+
+
+
+    
 }
